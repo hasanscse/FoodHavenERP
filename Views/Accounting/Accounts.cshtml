@@ -1,0 +1,30 @@
+@model List<LedgerAccount>
+
+<div class="erp">
+    @await Html.PartialAsync("_AccountingNav")
+
+    <main class="erp-main">
+        <h2>Chart of Accounts</h2>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td>@a.Code</td>
+                        <td>@a.Name</td>
+                        <td>@a.Type</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </main>
+</div>

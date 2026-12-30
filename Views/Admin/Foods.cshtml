@@ -1,0 +1,90 @@
+@model List<FoodItem>
+
+<div class="erp">
+    @await Html.PartialAsync("_AdminNav")
+
+    <main class="erp-main">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+                <h2 class="fw-bold">Food & Costing</h2>
+
+                <p class="text-muted">
+                    Manage selling price, making cost and margins
+                </p>
+            </div>
+
+            <a class="btn btn-warning" href="/Admin/EditFood">
+                + Add Food
+            </a>
+
+        </div>
+
+        <div class="card p-3 shadow-sm border-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Food</th>
+                            <th>Category</th>
+                            <th>Making Cost</th>
+                            <th>Sale Price</th>
+                            <th>Profit</th>
+                            <th>Margin</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var f in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">
+                                    @f.Name
+                                </td>
+
+                                <td>@f.Category</td>
+
+                                <td>৳@f.MakingCost</td>
+
+                                <td>৳@f.Price</td>
+
+                                <td class="@(f.Profit >= 0 ? "text-success" : "text-danger")">
+                                    ৳@f.Profit
+                                </td>
+
+                                <td>@f.Margin%</td>
+
+                                <td>
+                                    <a class="btn btn-sm btn-outline-primary"
+                                       href="/Admin/EditFood/@f.Id">
+                                        Edit
+                                    </a>
+
+                                    <form class="d-inline"
+                                          method="post"
+                                          action="/Admin/ToggleFood/@f.Id">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button class="btn btn-sm btn-outline-secondary">
+                                            @(f.IsAvailable ? "Hide" : "Show")
+                                        </button>
+
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </main>
+</div>

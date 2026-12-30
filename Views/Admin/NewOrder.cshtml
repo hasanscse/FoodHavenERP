@@ -1,0 +1,354 @@
+@model OrderInput
+
+@{
+    var foods = (List<FoodItem>)ViewData["Foods"]!;
+}
+
+<div class="erp">
+    @await Html.PartialAsync("_AdminNav")
+
+    <main class="erp-main">
+
+        <h2>Multi-item POS Order</h2>
+
+        <form id="posForm" method="post" class="row g-3">
+
+            @Html.AntiForgeryToken()
+
+            <div class="col-lg-7">
+
+                <div class="card p-4 shadow-sm">
+
+                    <div asp-validation-summary="All"
+                         class="text-danger">
+                    </div>
+
+                    <label asp-for="CustomerName" class="form-label">
+                        Customer
+                    </label>
+
+                    <input asp-for="CustomerName"
+                           class="form-control mb-3"
+                           required>
+
+                    <label asp-for="TableNumber" class="form-label">
+                        Table
+                    </label>
+
+                    <input asp-for="TableNumber"
+                           class="form-control mb-3">
+
+                    <h5>Choose Food</h5>
+
+                    <label for="foodPicker" class="form-label">
+                        Food
+                    </label>
+
+                    <select id="foodPicker" class="form-select mb-2">
+
+                        <option value="">
+                            Select food
+                        </option>
+
+                        @foreach (var f in foods)
+                        {
+                            <option value="@f.Id"
+                                    data-name="@f.Name"
+                                    data-price="@f.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+
+                                @f.Name - ৳@f.Price
+
+                            </option>
+                        }
+
+                    </select>
+
+                    <label for="qtyPicker" class="form-label">
+                        Quantity
+                    </label>
+
+                    <input id="qtyPicker"
+                           type="number"
+                           min="1"
+                           max="100"
+                           value="1"
+                           class="form-control mb-2">
+
+                    <button id="addItem"
+                            type="button"
+                            class="btn btn-warning">
+                        Add to Cart
+                    </button>
+
+                    <p id="cartError"
+                       class="text-danger mt-2"
+                       aria-live="polite">
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="card p-4 shadow-sm">
+
+                    <h5>Cart</h5>
+
+                    <table class="table table-sm">
+
+                        <thead>
+                            <tr>
+                                <th>Food</th>
+                                <th>Qty</th>
+                                <th>Amount</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="cartRows"></tbody>
+
+                    </table>
+
+                    <p>
+                        Subtotal: ৳<span id="subtotal">0.00</span>
+                    </p>
+
+                    <label asp-for="DiscountAmount"
+                           class="form-label">
+                        Discount (৳)
+                    </label>
+
+                    <input asp-for="DiscountAmount"
+                           type="number"
+                           min="0"
+                           step="0.01"
+                           class="form-control mb-2">
+
+                    <label asp-for="VatRate"
+                           class="form-label">
+                        VAT Rate (%)
+                    </label>
+
+                    <input asp-for="VatRate"
+                           type="number"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           class="form-control mb-2">
+
+                    <p>
+                        VAT: ৳<span id="vatPreview">0.00</span>
+                    </p>
+
+                    <h4>
+                        Grand Total: ৳<span id="cartTotal">0.00</span>
+                    </h4>
+
+                    <div id="hiddenItems"></div>
+
+                    <button class="btn btn-success mt-2">
+                        Save POS Order
+                    </button>
+
+                </div>
+            </div>
+
+        </form>
+
+    </main>
+</div>
+
+<script>
+    (() => {
+
+        const cart = new Map();
+
+        const picker = document.getElementById('foodPicker');
+        const qty = document.getElementById('qtyPicker');
+
+        const rows = document.getElementById('cartRows');
+        const hidden = document.getElementById('hiddenItems');
+
+        const subtotal = document.getElementById('subtotal');
+        const vatEl = document.getElementById('vatPreview');
+        const total = document.getElementById('cartTotal');
+
+        const discount = document.getElementById('DiscountAmount');
+        const rate = document.getElementById('VatRate');
+
+        const error = document.getElementById('cartError');
+
+        const money = n => n.toFixed(2);
+
+        function render() {
+
+            rows.replaceChildren();
+            hidden.replaceChildren();
+
+            let sum = 0;
+            let i = 0;
+
+            for (const [id, item] of cart) {
+
+                const amount = item.price * item.qty;
+
+                sum += amount;
+
+                const tr = document.createElement('tr');
+
+                for (const v of [
+                    item.name,
+                    String(item.qty),
+                    money(amount)
+                ]) {
+
+                    const td = document.createElement('td');
+
+                    td.textContent = v;
+
+                    tr.appendChild(td);
+                }
+
+                const td = document.createElement('td');
+
+                const b = document.createElement('button');
+
+                b.type = 'button';
+                b.className = 'btn btn-sm btn-outline-danger';
+                b.textContent = '×';
+
+                b.addEventListener('click', () => {
+
+                    cart.delete(id);
+
+                    render();
+
+                });
+
+                td.appendChild(b);
+                tr.appendChild(td);
+
+                rows.appendChild(tr);
+
+                for (const [key, value] of [
+                    ['FoodId', id],
+                    ['Quantity', item.qty]
+                ]) {
+
+                    const el = document.createElement('input');
+
+                    el.type = 'hidden';
+                    el.name = 'Items[' + i + '].' + key;
+                    el.value = value;
+
+                    hidden.appendChild(el);
+                }
+
+                i++;
+            }
+
+            subtotal.textContent = money(sum);
+
+            const d = Number(discount.value);
+            const v = Number(rate.value);
+
+            const valid =
+                Number.isFinite(d) &&
+                d >= 0 &&
+                d <= sum &&
+                Number.isFinite(v) &&
+                v >= 0 &&
+                v <= 100;
+
+            const vat = valid
+                ? Math.round((sum - d) * v + 1e-8) / 100
+                : 0;
+
+            vatEl.textContent = money(vat);
+
+            total.textContent = valid
+                ? money(sum - d + vat)
+                : 'Invalid';
+        }
+
+        document.getElementById('addItem')
+            .addEventListener('click', () => {
+
+                const id = Number(picker.value);
+                const q = Number(qty.value);
+
+                error.textContent = '';
+
+                if (
+                    !id ||
+                    !Number.isInteger(q) ||
+                    q < 1 ||
+                    q > 100
+                ) {
+
+                    error.textContent =
+                        'Choose food and quantity 1-100.';
+
+                    return;
+                }
+
+                const old = cart.get(id);
+
+                if ((old?.qty || 0) + q > 100) {
+
+                    error.textContent =
+                        'Maximum 100 units per item.';
+
+                    return;
+                }
+
+                const option = picker.selectedOptions[0];
+
+                cart.set(id, {
+
+                    name: option.dataset.name,
+
+                    price: Number(option.dataset.price),
+
+                    qty: (old?.qty || 0) + q
+
+                });
+
+                render();
+
+            });
+
+        [discount, rate].forEach(el =>
+            el.addEventListener('input', render)
+        );
+
+        document.getElementById('posForm')
+            .addEventListener('submit', e => {
+
+                const sum = [...cart.values()]
+                    .reduce(
+                        (a, x) => a + x.price * x.qty,
+                        0
+                    );
+
+                if (
+                    !cart.size ||
+                    Number(discount.value) < 0 ||
+                    Number(discount.value) > sum ||
+                    Number(rate.value) < 0 ||
+                    Number(rate.value) > 100
+                ) {
+
+                    e.preventDefault();
+
+                    error.textContent =
+                        'Add items and enter valid VAT and discount.';
+
+                }
+
+            });
+
+        render();
+
+    })();
+</script>

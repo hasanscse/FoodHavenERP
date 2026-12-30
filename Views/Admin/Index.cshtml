@@ -1,0 +1,86 @@
+@{
+    var sales = (decimal)ViewData["Sales"]!;
+    var costs = (decimal)ViewData["Costs"]!;
+    var expenses = (decimal)ViewData["Expenses"]!;
+}
+
+<div class="erp">
+    @await Html.PartialAsync("_AdminNav")
+
+    <main class="erp-main">
+
+        <h2 class="fw-bold">Restaurant Dashboard</h2>
+
+        <p class="text-muted">
+            Sales, food costs and profitability overview
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-4 col-xl-2">
+                <div class="stat">
+                    Net Sales
+                    <h3>৳@sales.ToString("N2")</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-xl-2">
+                <div class="stat">
+                    Making Cost
+                    <h3>৳@costs.ToString("N2")</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-xl-2">
+                <div class="stat">
+                    Gross Profit
+                    <h3>৳@(sales - costs)</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-xl-2">
+                <div class="stat">
+                    Expenses
+                    <h3>৳@expenses.ToString("N2")</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-xl-2">
+                <div class="stat">
+                    Net Profit
+                    <h3>৳@(sales - costs - expenses)</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-xl-2">
+                <div class="stat">
+                    Margin
+                    <h3>
+                        @(sales > 0
+                            ? Math.Round((sales - costs) / sales * 100, 1)
+                            : 0)%
+                    </h3>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+
+            <a href="/Admin/EditFood" class="btn btn-warning">
+                Add Food
+            </a>
+
+            <a href="/Admin/NewOrder" class="btn btn-dark">
+                New POS Order
+            </a>
+
+            <a href="/Accounting/ProfitLoss"
+               class="btn btn-outline-primary">
+                Profit & Loss
+            </a>
+
+        </div>
+
+    </main>
+</div>

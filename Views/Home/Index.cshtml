@@ -1,0 +1,90 @@
+@model List<FoodItem>
+
+<section class="hero d-flex align-items-center text-white text-center">
+
+    <div class="container">
+
+        <h1 class="display-3 fw-bold">
+            Delicious Food,
+            <br>
+            Unforgettable Taste
+        </h1>
+
+        <p class="lead">
+            Fresh ingredients and extraordinary flavors
+        </p>
+
+        <a href="#menu" class="btn btn-warning rounded-pill">
+            Explore Menu
+        </a>
+
+    </div>
+
+</section>
+
+<section id="menu" class="container py-5">
+
+    <h2 class="text-center mb-4">
+        Our Food Menu
+    </h2>
+
+    <div class="row g-4">
+
+        @foreach (var f in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    @if (!string.IsNullOrEmpty(f.ImageUrl))
+                    {
+                        <img src="@f.ImageUrl"
+                             class="card-img-top food-img"
+                             alt="@f.Name">
+                    }
+
+                    <div class="card-body">
+
+                        <span class="badge text-bg-warning">
+                            @f.Category
+                        </span>
+
+                        <h5>@f.Name</h5>
+
+                        <strong>
+                            ৳@f.Price.ToString("0.00")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="text-center text-muted">
+            Menu items will appear when the admin adds them.
+        </p>
+    }
+
+</section>
+
+<section class="text-center bg-light py-5">
+
+    <h2>Welcome to Food Haven</h2>
+
+    <p>
+        Great food and warm hospitality.
+    </p>
+
+</section>
+
+<footer class="bg-dark text-white text-center p-4">
+
+    © @DateTime.Now.Year Food Haven
+
+</footer>

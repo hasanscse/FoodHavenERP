@@ -1,0 +1,131 @@
+@model ProfitLossReport
+
+<div class="erp">
+    @await Html.PartialAsync("_AccountingNav")
+
+    <main class="erp-main">
+
+        <div class="d-flex justify-content-between">
+            <h2>Profit &amp; Loss</h2>
+
+            <button type="button"
+                    class="btn btn-outline-dark d-print-none"
+                    onclick="window.print()">
+                Print
+            </button>
+        </div>
+
+        <form method="get" class="card p-3 mb-3 d-print-none">
+
+            <div class="row g-2">
+
+                <div class="col-md-4">
+                    <label for="from">From (UTC)</label>
+
+                    <input id="from"
+                           name="from"
+                           type="date"
+                           value="@Model.From.ToString("yyyy-MM-dd")"
+                           class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                    <label for="to">To (UTC)</label>
+
+                    <input id="to"
+                           name="to"
+                           type="date"
+                           value="@Model.To.ToString("yyyy-MM-dd")"
+                           class="form-control">
+                </div>
+
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn btn-warning w-100">
+                        Generate
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="card p-4 shadow-sm">
+
+            <h3 class="text-center">
+                Food Haven Restaurant
+            </h3>
+
+            <p class="text-center">
+                @Model.From.ToString("dd MMM yyyy")
+                to
+                @Model.To.ToString("dd MMM yyyy")
+            </p>
+
+            <h5>Revenue</h5>
+
+            <table class="table">
+                <tbody>
+                    @foreach (var x in Model.Revenue)
+                    {
+                        <tr>
+                            <td>@x.Code - @x.Name</td>
+
+                            <td class="text-end">
+                                ৳@x.Amount.ToString("N2")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <th>Total Revenue</th>
+
+                        <th class="text-end">
+                            ৳@Model.TotalRevenue.ToString("N2")
+                        </th>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <h5>Expenses (including Food Making Cost)</h5>
+
+            <table class="table">
+                <tbody>
+                    @foreach (var x in Model.Expenses)
+                    {
+                        <tr>
+                            <td>@x.Code - @x.Name</td>
+
+                            <td class="text-end">
+                                ৳@x.Amount.ToString("N2")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <th>Total Expenses</th>
+
+                        <th class="text-end">
+                            ৳@Model.TotalExpenses.ToString("N2")
+                        </th>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <h4>
+                Net Profit / Loss:
+                ৳@Model.NetProfit.ToString("N2")
+            </h4>
+
+            <small class="text-muted">
+                Simplified posted-journal report;
+                historical unposted sales and other accruals are excluded.
+            </small>
+
+        </div>
+    </main>
+</div>

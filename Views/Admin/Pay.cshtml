@@ -1,0 +1,140 @@
+@model PaymentInput
+
+@{
+    var order = (FoodOrder)ViewData["Order"]!;
+}
+
+<div class="erp">
+    @await Html.PartialAsync("_AdminNav")
+
+    <main class="erp-main">
+
+        <h2>Take Payment #@order.Id</h2>
+
+        <div class="card p-4 shadow-sm"
+             style="max-width:600px">
+
+            <h4>
+                Amount Due: ৳@order.Total.ToString("0.00")
+            </h4>
+
+            <form method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input asp-for="OrderId" type="hidden">
+
+                <div asp-validation-summary="All"
+                     class="text-danger">
+                </div>
+
+                <label asp-for="Method" class="form-label">
+                    Method
+                </label>
+
+                <select asp-for="Method"
+                        class="form-select mb-3">
+
+                    <option value="Cash">
+                        Cash
+                    </option>
+
+                    <option value="Card">
+                        Card
+                    </option>
+
+                    <option value="Mobile">
+                        Mobile Banking
+                    </option>
+
+                </select>
+
+                <div id="referenceGroup">
+
+                    <label asp-for="Reference"
+                           class="form-label">
+                        Transaction Reference
+                    </label>
+
+                    <input asp-for="Reference"
+                           class="form-control mb-3">
+
+                </div>
+
+                <label asp-for="AmountTendered"
+                       class="form-label">
+                    Amount Received
+                </label>
+
+                <input asp-for="AmountTendered"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       class="form-control mb-3">
+
+                <p>
+                    Change: ৳<span id="change">0.00</span>
+                </p>
+
+                <button class="btn btn-success">
+                    Confirm Payment
+                </button>
+
+                <a href="/Admin/Orders"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+                <p class="text-muted small mt-3">
+                    Card/mobile payment is recorded only;
+                    no external gateway is connected.
+                </p>
+
+            </form>
+
+        </div>
+
+    </main>
+</div>
+
+<script>
+    (() => {
+
+        const method = document.getElementById('Method');
+
+        const reference = document.getElementById('Reference');
+
+        const group = document.getElementById('referenceGroup');
+
+        const amount = document.getElementById('AmountTendered');
+
+        const change = document.getElementById('change');
+
+        const due = @order.Total.ToString(
+            System.Globalization.CultureInfo.InvariantCulture
+        );
+
+        function update() {
+
+            const cash = method.value === 'Cash';
+
+            group.hidden = cash;
+
+            reference.required = !cash;
+
+            change.textContent = cash
+                ? Math.max(
+                    0,
+                    Number(amount.value) - due
+                ).toFixed(2)
+                : '0.00';
+        }
+
+        method.addEventListener('change', update);
+
+        amount.addEventListener('input', update);
+
+        update();
+
+    })();
+</script>

@@ -1,0 +1,43 @@
+@model List<JournalEntry>
+
+<div class="erp">
+    @await Html.PartialAsync("_AccountingNav")
+
+    <main class="erp-main">
+        <h2>General Journal</h2>
+
+        <div class="table-responsive">
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Voucher</th>
+                        <th>UTC Date</th>
+                        <th>Description</th>
+                        <th>Account</th>
+                        <th>Debit</th>
+                        <th>Credit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var j in Model)
+                    {
+                        foreach (var l in j.Lines)
+                        {
+                            <tr>
+                                <td>@j.Id</td>
+                                <td>@j.PostedAt.ToString("yyyy-MM-dd")</td>
+                                <td>@j.Description</td>
+                                <td>@l.Account.Code - @l.Account.Name</td>
+                                <td>@l.Debit.ToString("0.00")</td>
+                                <td>@l.Credit.ToString("0.00")</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </main>
+</div>

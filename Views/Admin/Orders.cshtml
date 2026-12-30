@@ -1,0 +1,137 @@
+@model List<FoodOrder>
+
+<div class="erp">
+    @await Html.PartialAsync("_AdminNav")
+
+    <main class="erp-main">
+
+        <div class="d-flex justify-content-between">
+            <h2>Kitchen & Orders</h2>
+
+            <a href="/Admin/NewOrder" class="btn btn-warning">
+                New Order
+            </a>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered align-middle">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Customer / Table</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Kitchen</th>
+                        <th>Payment</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var o in Model)
+                    {
+                        <tr>
+                            <td>@o.Id</td>
+
+                            <td>
+                                @o.CustomerName / @o.TableNumber
+                            </td>
+
+                            <td>
+                                @foreach (var line in o.Lines)
+                                {
+                                    <div>
+                                        @line.Food.Name × @line.Quantity
+                                    </div>
+                                }
+                            </td>
+
+                            <td>৳@o.Total</td>
+
+                            <td>
+                                @if (o.IsPaid)
+                                {
+                                    <span>@o.Status</span>
+                                }
+                                else
+                                {
+                                    <form method="post"
+                                          action="/Admin/Status/@o.Id">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <select name="status"
+                                                class="form-select form-select-sm">
+
+                                            @foreach (var st in new[]
+                                            {
+                                                "Pending",
+                                                "Preparing",
+                                                "Ready",
+                                                "Served",
+                                                "Cancelled"
+                                            })
+                                            {
+                                                if (st == o.Status)
+                                                {
+                                                    <option value="@st" selected>
+                                                        @st
+                                                    </option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@st">
+                                                        @st
+                                                    </option>
+                                                }
+                                            }
+
+                                        </select>
+
+                                        <button class="btn btn-sm btn-outline-primary mt-1">
+                                            Update
+                                        </button>
+
+                                    </form>
+                                }
+                            </td>
+
+                            <td>
+                                @if (o.IsPaid)
+                                {
+                                    <span class="badge bg-success">
+                                        Paid
+                                    </span>
+                                }
+                                else if (o.Status == "Served")
+                                {
+                                    <a class="btn btn-sm btn-success"
+                                       href="/Admin/Pay/@o.Id">
+                                        Take Payment
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Unpaid
+                                    </span>
+                                }
+
+                                <div>
+                                    <a href="/Admin/Bill/@o.Id">
+                                        View Bill
+                                    </a>
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+</div>

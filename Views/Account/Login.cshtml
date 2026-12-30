@@ -1,0 +1,421 @@
+@{
+    ViewData["Title"] = "Admin Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Food Haven | Sign In</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8fafc;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* LEFT SIDE */
+        .login-left {
+            width: 55%;
+            background: linear-gradient(145deg, #173b5d, #071626);
+            color: white;
+            padding: 45px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            background: #20b8ff;
+            color: #05243e;
+            padding: 10px 13px;
+            border-radius: 10px;
+            margin-right: 10px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(34px, 4vw, 55px);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .hero-content h1 span {
+            color: #35b9ff;
+        }
+
+        .hero-content p {
+            color: #a7bdd4;
+            max-width: 460px;
+            line-height: 1.8;
+        }
+
+        .feature-card {
+            margin-top: 35px;
+            background: #0a1a2d;
+            border: 1px solid #24425d;
+            border-radius: 14px;
+            padding: 25px;
+            max-width: 480px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.2);
+        }
+
+        .feature-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #132b43;
+            border-radius: 8px;
+            color: #c7d9ea;
+        }
+
+        .feature-item i {
+            color: #35b9ff;
+            margin-right: 12px;
+        }
+
+        .left-footer {
+            color: #92abc3;
+            font-size: 12px;
+        }
+
+        /* RIGHT SIDE */
+        .login-right {
+            width: 45%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .login-form h2 {
+            font-size: 27px;
+            font-weight: 800;
+            color: #07182e;
+        }
+
+        .login-subtitle {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #17243b;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group-text {
+            background: white;
+            border-color: #dce3ed;
+            color: #64748b;
+        }
+
+        .form-control {
+            border-color: #dce3ed;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #1672ff;
+            box-shadow: none;
+        }
+
+        .btn-login {
+            background: #146bff;
+            border: none;
+            color: white;
+            width: 100%;
+            padding: 13px;
+            border-radius: 7px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-login:hover {
+            background: #0054db;
+            color: white;
+        }
+
+        .security-box {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f7f9fc;
+            border: 1px solid #e4e9f0;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        @@media (max-width: 991px) {
+            .login-left {
+                width: 45%;
+                padding: 30px;
+            }
+
+            .login-right {
+                width: 55%;
+            }
+        }
+
+        @@media (max-width: 767px) {
+            .login-container {
+                flex-direction: column;
+            }
+
+            .login-left {
+                width: 100%;
+                padding: 25px;
+            }
+
+            .hero-content,
+            .left-footer {
+                display: none;
+            }
+
+            .login-right {
+                width: 100%;
+                flex: 1;
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- LEFT PANEL -->
+        <div class="login-left">
+
+            <div class="brand">
+                <span class="brand-icon">
+                    <i class="bi bi-cup-hot-fill"></i>
+                </span>
+                Food Haven ERP
+            </div>
+
+            <div class="hero-content">
+
+                <small class="text-info fw-bold">
+                    RESTAURANT MANAGEMENT SYSTEM
+                </small>
+
+                <h1 class="mt-3">
+                    Manage your restaurant.<br />
+                    <span>One smart workspace.</span>
+                </h1>
+
+                <p class="mt-4">
+                    Manage food items, customer orders, kitchen operations,
+                    billing, payments, accounting and business reports
+                    from one powerful platform.
+                </p>
+
+                <div class="feature-card">
+
+                    <h6 class="fw-bold mb-4">
+                        Restaurant ERP Features
+                    </h6>
+
+                    <div class="feature-item">
+                        <i class="bi bi-bag-check"></i>
+                        Food & POS Order Management
+                    </div>
+
+                    <div class="feature-item">
+                        <i class="bi bi-credit-card"></i>
+                        Billing & Payment Management
+                    </div>
+
+                    <div class="feature-item">
+                        <i class="bi bi-calculator"></i>
+                        Accounting & Financial Reports
+                    </div>
+
+                    <div class="feature-item">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        Profit & Loss Analysis
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="left-footer">
+                © @DateTime.Now.Year Food Haven Restaurant ERP.
+                All Rights Reserved.
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="login-right">
+
+            <div class="login-form">
+
+                <h2>Sign in to your workspace</h2>
+
+                <p class="login-subtitle">
+                    Enter your credentials to continue.
+                </p>
+
+                <form method="post"
+                      asp-controller="Account"
+                      asp-action="Login">
+
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All"
+                         class="text-danger mb-3"></div>
+
+                    <!-- USERNAME -->
+                    <label for="username" class="form-label">
+                        Username
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-person"></i>
+                        </span>
+
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               class="form-control"
+                               placeholder="Enter username"
+                               autocomplete="username"
+                               required />
+
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <label for="password" class="form-label">
+                        Password
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-lock"></i>
+                        </span>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Enter password"
+                               autocomplete="current-password"
+                               required />
+
+                        <button type="button"
+                                class="input-group-text"
+                                id="togglePassword"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                            <i class="bi bi-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="mb-4">
+                        <small class="text-muted">
+                            <i class="bi bi-shield-check text-success"></i>
+                            Secure administrator access
+                        </small>
+                    </div>
+
+                    <button type="submit" class="btn btn-login">
+                        Sign In
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+
+                    <div class="text-center mt-4">
+                        <small class="text-muted">
+                            Forgot your password?
+                            Contact your system administrator.
+                        </small>
+                    </div>
+
+                </form>
+
+                <div class="security-box">
+
+                    <i class="bi bi-shield-lock text-primary me-2"></i>
+
+                    <strong>Secure ERP Access</strong>
+
+                    <p class="mb-0 mt-2">
+                        Authorized restaurant administrators only.
+                        Your account credentials are protected.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+
+        togglePassword.addEventListener("click", function () {
+
+            const isHidden = passwordInput.type === "password";
+
+            passwordInput.type = isHidden ? "text" : "password";
+
+            togglePassword.querySelector("i").className =
+                isHidden ? "bi bi-eye-slash" : "bi bi-eye";
+
+            togglePassword.setAttribute("aria-pressed", String(isHidden));
+            togglePassword.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+        });
+    </script>
+
+</body>
+</html>

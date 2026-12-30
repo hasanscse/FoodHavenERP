@@ -1,0 +1,63 @@
+@model List<LedgerAccount>
+
+@{
+    var balances = (Dictionary<int, decimal>)ViewData["Balances"]!;
+
+    decimal debitSum = 0m;
+    decimal creditSum = 0m;
+}
+
+<div class="erp">
+    @await Html.PartialAsync("_AccountingNav")
+
+    <main class="erp-main">
+        <h2>Trial Balance</h2>
+
+        <table class="table table-striped">
+
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Account</th>
+                    <th>Debit</th>
+                    <th>Credit</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    var net = balances.GetValueOrDefault(a.Id);
+
+                    var debit = Math.Max(0m, net);
+                    var credit = Math.Max(0m, -net);
+
+                    debitSum += debit;
+                    creditSum += credit;
+
+                    <tr>
+                        <td>@a.Code</td>
+                        <td>@a.Name</td>
+                        <td>@debit.ToString("0.00")</td>
+                        <td>@credit.ToString("0.00")</td>
+                    </tr>
+                }
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th colspan="2">Total</th>
+
+                    <th>
+                        @debitSum.ToString("0.00")
+                    </th>
+
+                    <th>
+                        @creditSum.ToString("0.00")
+                    </th>
+                </tr>
+            </tfoot>
+
+        </table>
+    </main>
+</div>

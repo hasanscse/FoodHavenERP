@@ -1,0 +1,146 @@
+@model FoodItem
+
+<div class="erp">
+    @await Html.PartialAsync("_AdminNav")
+
+    <main class="erp-main">
+
+        <h2 class="fw-bold">Food Item Entry</h2>
+
+        <p class="text-muted">
+            Configure pricing and see estimated profit instantly
+        </p>
+
+        <form method="post"
+              class="card p-4 shadow-sm border-0 rounded-4"
+              style="max-width:900px">
+
+            @Html.AntiForgeryToken()
+
+            <input asp-for="Id" type="hidden">
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label">
+                        Food Name
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           maxlength="150"
+                           required>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Category" class="form-label">
+                        Category
+                    </label>
+
+                    <input asp-for="Category"
+                           class="form-control"
+                           maxlength="60"
+                           required>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="MakingCost" class="form-label">
+                        Making Cost (৳)
+                    </label>
+
+                    <input asp-for="MakingCost"
+                           type="number"
+                           min="0"
+                           step="0.01"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Price" class="form-label">
+                        Selling Price (৳)
+                    </label>
+
+                    <input asp-for="Price"
+                           type="number"
+                           min="0"
+                           step="0.01"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="profit-card">
+                        <small>Profit Per Item</small>
+                        <h3 id="profit">৳0.00</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="profit-card">
+                        <small>Profit Margin</small>
+                        <h3 id="margin">0.00%</h3>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="ImageUrl" class="form-label">
+                        Food Image URL
+                    </label>
+
+                    <input asp-for="ImageUrl"
+                           class="form-control"
+                           maxlength="500">
+                </div>
+
+                <div class="col-12">
+                    <label>
+                        <input asp-for="IsAvailable" type="checkbox">
+                        Available for Sale
+                    </label>
+                </div>
+
+                <div class="col-12">
+
+                    <button class="btn btn-warning px-4">
+                        Save Food Item
+                    </button>
+
+                    <a href="/Admin/Foods"
+                       class="btn btn-outline-secondary">
+                        Back
+                    </a>
+
+                </div>
+
+            </div>
+        </form>
+
+    </main>
+</div>
+
+<script>
+    (() => {
+        const c = document.getElementById('MakingCost');
+        const p = document.getElementById('Price');
+
+        function update() {
+            const cost = Number(c.value) || 0;
+            const price = Number(p.value) || 0;
+
+            document.getElementById('profit').textContent =
+                '৳' + (price - cost).toFixed(2);
+
+            document.getElementById('margin').textContent =
+                (price > 0 ? (price - cost) / price * 100 : 0)
+                    .toFixed(2) + '%';
+        }
+
+        c.addEventListener('input', update);
+        p.addEventListener('input', update);
+
+        update();
+    })();
+</script>

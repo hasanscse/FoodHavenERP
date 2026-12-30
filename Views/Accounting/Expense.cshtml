@@ -1,0 +1,50 @@
+@model ExpenseInput
+
+<div class="erp">
+    @await Html.PartialAsync("_AccountingNav")
+
+    <main class="erp-main">
+        <h2>Expense Voucher</h2>
+
+        <form method="post" class="card p-4 shadow-sm" style="max-width:650px">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <label asp-for="Description" class="form-label">
+                Description
+            </label>
+
+            <input asp-for="Description"
+                   class="form-control mb-3"
+                   required>
+
+            <label asp-for="Amount" class="form-label">
+                Amount (৳)
+            </label>
+
+            <input asp-for="Amount"
+                   type="number"
+                   min="0.01"
+                   step="0.01"
+                   class="form-control mb-3"
+                   required>
+
+            <label asp-for="PaidFrom" class="form-label">
+                Paid From
+            </label>
+
+            <select asp-for="PaidFrom" class="form-select mb-3">
+                <option value="1000">Cash</option>
+                <option value="1010">Card Clearing</option>
+                <option value="1020">Mobile Wallet Clearing</option>
+            </select>
+
+            <button class="btn btn-warning">
+                Post Expense
+            </button>
+
+        </form>
+    </main>
+</div>

@@ -1,0 +1,43 @@
+<div class="erp">
+    @await Html.PartialAsync("_AccountingNav")
+
+    <main class="erp-main">
+        <h2>Accounting Dashboard</h2>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="stat">
+                    Journals
+                    <h2>@ViewData["JournalCount"]</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat">
+                    Debits
+                    <h2>৳@ViewData["Debits"]</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat">
+                    Credits
+                    <h2>৳@ViewData["Credits"]</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="mt-4">
+            <a href="/Accounting/TrialBalance" class="btn btn-warning">
+                Trial Balance
+            </a>
+
+            <a href="/Accounting/ProfitLoss" class="btn btn-outline-primary">
+                Profit & Loss
+            </a>
+        </p>
+
+    </main>
+</div>
